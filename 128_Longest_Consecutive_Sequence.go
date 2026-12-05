@@ -52,7 +52,7 @@ func longestConsecutive(nums []int) int{
 
 	var max int = 0
 	
-	for  value := range map1 {
+	for value := range map1 {
 		if !map1[value-1] {
 			current := value 
 			count := 1

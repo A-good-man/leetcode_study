@@ -1,6 +1,31 @@
 //字串
 //给定一个slice 和一个滑动窗口大小，然后从左到右滑动这个窗口 然后给出窗口每次移动时候的最大值
 
+
+//这个是暴力解法，算法复杂度是O(kn)这就会导致出现 超时问题。
+//因此我们就需要修改算法。
+func maxSlidingWindow(nums []int, k int) []int {
+    var result = make([]int,len(nums)-k+1)
+    for i:=0 ; i <= len(nums)-k ; i++{
+        max := nums[i]
+        for j:=i ; j < i + k ; j++{
+            if nums[j] > max{
+                max = nums[j]
+            }
+        }
+        result[i] = max 
+    }
+    return result
+} 
+
+//这里还涉及一个小语法问题哦，make()如果指定lens那么就会已经创建好很多个零了
+//这时候如果append指挥在后面追加而不是赋值哦
+//其实就死死记住 append就是追加
+
+
+
+
+
 //该问题的暴力解法十分清晰 就是双重遍历 但是时间复杂度比较高是O(nk)，用例比较大 那就会导致比超时了
 
 //所以下面就是该问题的正常解法 
